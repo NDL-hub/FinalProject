@@ -27,4 +27,18 @@ public class Address {
         this.province = province;
         this.postalCode = postalCode;
     }
+
+    public static boolean isPortalCodeValid(String postalCode) {
+        if (postalCode.length() == 6) {
+            for (int i = 0; i < postalCode.length(); i++) {
+                i++;
+            }
+            for (int i = 1; i < postalCode.length(); i++) {
+                i++;
+            }
+            return true;
+        }
+        return boolean;
+    }
+
 }
