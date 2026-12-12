@@ -2,7 +2,6 @@ package org.example;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.ToString;
 
 @ToString
@@ -10,20 +9,43 @@ import lombok.ToString;
 @Getter
 public class Department {
     private String departmentId;
-    @Setter private String departmentName;
+    private String departmentName;
 
-    public static int nextId = 1;
+    private static int nextId = 1;
 
     public Department(String departmentName) {
-        this.departmentId = null;
-        this.departmentName = null;
+
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentId = "D" + String.format("%02d", nextId);
+            this.departmentName = departmentName;
+            nextId++;
+        } else {
+            this.departmentId = null;
+            this.departmentName = null;
+        }
     }
 
     public static boolean isDepartmentNameValid(String departmentName) {
-        if (departmentName == char) {
-            return true;
-        } else {
-            false;
+        if (departmentName == null || departmentName.isBlank()) {
+            return false;
+        }
+
+        for (int i = 0; i < departmentName.length(); i++) {
+
+            char ch = departmentName.charAt(i);
+
+            if (!Character.isLetter(ch) && ch != ' ') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public void setDepartmentName(String departmentName) {
+
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentName = departmentName;
         }
     }
 }
