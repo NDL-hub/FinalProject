@@ -4,41 +4,68 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import java.util.Locale;
 
 @ToString
 @EqualsAndHashCode
 @Getter
-@Setter
 public class Address {
-    private int streetNo;
-    private String street;
-    private String city;
-    private Province province;
+    @Setter private int streetNo;
+    @Setter private String street;
+    @Setter private String city;
+    @Setter private Province province;
     private String postalCode;
 
     public enum Province {
-       AB, BC, MB, NB, NL, NS, ON, PE, QC, SK
+       AB, BC, MB, NB, NL, NS, ON, PE, QC, SK, YT, NT, NU
     }
 
     public Address(int streetNo, String street, String city, Province province, String postalCode) {
-        this.streetNo = streetNo;
-        this.street = street;
-        this.city = city;
-        this.province = province;
-        this.postalCode = postalCode;
-    }
 
-    public static boolean isPortalCodeValid(String postalCode) {
-        if (postalCode.length() == 6) {
-            for (int i = 0; i < postalCode.length(); i++) {
-                i++;
-            }
-            for (int i = 1; i < postalCode.length(); i++) {
-                i++;
-            }
-            return true;
+        if (isPostalCodeValid(postalCode)) {
+            this.streetNo = streetNo;
+            this.street = street;
+            this.city = city;
+            this.province = province;
+            this.postalCode = postalCode.toUpperCase();
+        } else {
+            this.streetNo = 0;
+            this.street = null;
+            this.city = null;
+            this.province = null;
+            this.postalCode = null;
         }
-        return boolean;
     }
 
+    public static boolean isPostalCodeValid(String postalCode) {
+
+        if (postalCode == null || postalCode.length() != 6) {
+            return false;
+        }
+
+        postalCode = postalCode.toUpperCase();
+
+        for (int i = 0; i < postalCode.length(); i++) {
+
+            char ch = postalCode.charAt(i);
+
+            if (i % 2 == 0) {
+                if (!Character.isLetter(ch)) {
+                    return false;
+                }
+            } else {
+                if (!Character.isDigit(ch)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public void setPostalCode(String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.postalCode = postalCode.toUpperCase();
+        }
+    }
 }
