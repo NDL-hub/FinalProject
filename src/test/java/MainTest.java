@@ -1,5 +1,7 @@
 import org.example.Address;
+import org.example.Course;
 import org.example.Department;
+import org.example.Student;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import util.Util;
@@ -77,6 +79,102 @@ public class MainTest {
 
         Assertions.assertEquals(expected, result);
     }
+
+    //class 3
+    @Test
+    public void testRegisterCourse() {
+
+        Department department = new Department("Computer Science");
+        Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "H1H1H1");
+        Student student = new Student("John Doe", Student.Gender.MALE, address, department);
+        Course course = new Course("Programming 101", 3.0, department);
+
+        boolean expected = true;
+        boolean result = student.registerCourse(course);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+        public void testRegisterCourseDuplicate() {
+
+            Department department = new Department("Computer Science");
+            Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "H1H1H1");
+            Student student = new Student("John Doe", Student.Gender.MALE, address, department);
+            Course course = new Course("Programming 101", 3.0, department);
+
+            student.registerCourse(course);
+
+            boolean expected = false;
+            boolean result = student.registerCourse(course);
+
+            Assertions.assertEquals(expected, result);
+        }
+
+        @Test
+        public void testDropCourse() {
+
+            Department department = new Department("Computer Science");
+            Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "H1H1H1");
+            Student student = new Student("John Doe", Student.Gender.MALE, address, department);
+            Course course = new Course("Programming 101", 3.0, department);
+
+            student.registerCourse(course);
+
+            boolean expected = true;
+            boolean result = student.dropCourse(course);
+
+            Assertions.assertEquals(expected, result);
+        }
+
+        @Test
+        public void testDropCourseNotRegistered() {
+
+            Department department = new Department("Computer Science");
+            Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "H1H1H1");
+            Student student = new Student("John Doe", Student.Gender.MALE, address, department);
+            Course course = new Course("Programming 101", 3.0, department);
+
+            boolean expected = false;
+            boolean result = student.dropCourse(course);
+
+            Assertions.assertEquals(expected, result);
+        }
+
+        @Test
+        public void testToSimplifiedToString() {
+
+            Department department = new Department("Computer Science");
+            Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "H1H1H1");
+            Student student = new Student("John Doe", Student.Gender.MALE, address, department);
+            Course course = new Course("Programming 101", 3.0, department);
+
+            String expected = student.getStudentId() + ", John Doe, Computer Science" ;
+            String result = student.toSimplifiedString();
+
+            Assertions.assertEquals(expected, result);
+        }
+
+        @Test
+        public void testToString() {
+
+            Department department = new Department("Computer Science");
+            Address address = new Address(123, "Main Street", "Montreal", Address.Province.QC, "H1H1H1");
+            Student student = new Student("John Doe", Student.Gender.MALE, address, department);
+
+            String expected = "Student{" +
+                    "address=" + address +
+                    ", studentId='" + student.getStudentId() + '\'' +
+                    ", studentName='John Doe'" +
+                    ", gender=MALE" +
+                    ", department=" + department +
+                    ", registeredCourses=[]" +
+                    '}';
+            String result = student.toString();
+
+            Assertions.assertEquals(expected, result);
+        }
+
 
     @Test
     public void testToTitleCase1() {
