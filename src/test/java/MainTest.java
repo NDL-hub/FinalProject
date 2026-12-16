@@ -225,6 +225,212 @@ public class MainTest {
     }
 
     @Test
+    public void testAddAssignment() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        boolean expected = true;
+        boolean result = course.addAssignment("Assignment1", 50);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testAddMultipleAssignments() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 20);
+        course.addAssignment("Assignment2", 30);
+        course.addAssignment("Assignment3", 50);
+
+        int expected = 3;
+        int result = course.getAssignments().size();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testRegisterStudent() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        boolean expected = true;
+        boolean result = course.registerStudent(student);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testRegisterStudentAddsFinalScore() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        course.registerStudent(student);
+
+        Object expected = null;
+        Object result = course.getFinalScores().get(0);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testRegisterStudentAddsAssignmentScore() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Midterm", 50);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        course.registerStudent(student);
+
+        Object expected = null;
+        Object result = course.getAssignments().get(0).getScores().get(0);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testIsAssignmentWeightValidTrue() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 40);
+        course.addAssignment("Assignment2", 60);
+
+        boolean expected = true;
+        boolean result = course.isAssignmentWeightValid();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testIsAssignmentWeightValidFalse() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 40);
+        course.addAssignment("Assignment2", 50);
+
+        boolean expected = false;
+        boolean result = course.isAssignmentWeightValid();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testIsAssignmentWeightValidOver100() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 70);
+        course.addAssignment("Assignment2", 50);
+
+        boolean expected = false;
+        boolean result = course.isAssignmentWeightValid();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCalcStudentsAverage() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 50);
+        course.addAssignment("Assignment2", 50);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 90);
+
+        int expected = 85;
+        int result = course.calcStudentsAverage()[0];
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCalcStudentsAveragePerfectScore() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 50);
+        course.addAssignment("Assignment2", 50);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 100);
+        course.getAssignments().get(1).getScores().set(0, 100);
+
+        int expected = 100;
+        int result = course.calcStudentsAverage()[0];
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCalcStudentsAverageZeroScore() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 50);
+        course.addAssignment("Assignment2", 50);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        course.registerStudent(student);
+
+        course.getAssignments().get(0).getScores().set(0, 0);
+        course.getAssignments().get(1).getScores().set(0, 0);
+
+        int expected = 0;
+        int result = course.calcStudentsAverage()[0];
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCalcStudentsAverageWithNullScores() {
+
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3.0, department);
+
+        course.addAssignment("Assignment1", 50);
+        course.addAssignment("Assignment2", 50);
+
+        Student student = new Student("Jane", Student.Gender.FEMALE, null, department);
+
+        course.registerStudent(student);
+
+        int expected = 0;
+        int result = course.calcStudentsAverage()[0];
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
     public void testToTitleCase2() {
         String input = "computer science and math";
         String expected = "Computer Science And Math";
