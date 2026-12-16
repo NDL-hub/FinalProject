@@ -1,7 +1,4 @@
-import org.example.Address;
-import org.example.Course;
-import org.example.Department;
-import org.example.Student;
+import org.example.*;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import util.Util;
@@ -174,6 +171,49 @@ public class MainTest {
         Assertions.assertEquals(expected, result);
     }
 
+    @Test
+    public void testCalcAssignmentAvg() {
+
+        Assignment assignment = new Assignment("Exam01", 30);
+
+        assignment.getScores().add(80);
+        assignment.getScores().add(90);
+        assignment.getScores().add(100);
+
+        double expected = 90.0;
+        double result = assignment.calcAssignmentAvg();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testCalcAssignmentAvgEmpty() {
+
+        Assignment assignment = new Assignment("Exam01", 30);
+
+        double expected = 0.0;
+        double result = assignment.calcAssignmentAvg();
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    public void testToStringAssignment() {
+
+        Assignment assignment =
+                new Assignment("Exam01", 30);
+
+        String expected =
+                "Assignment{" +
+                        "assignmentId='" + assignment.getAssignmentId() + '\'' +
+                        ", assignmentName='Exam01'" +
+                        ", weight=30.0" +
+                        '}';
+
+        String result = assignment.toString();
+
+        Assertions.assertEquals(expected, result);
+    }
 
     @Test
     public void testToTitleCase1() {
