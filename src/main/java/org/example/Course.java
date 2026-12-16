@@ -36,7 +36,7 @@ public class Course {
             total += assignment.getWeight();
         }
 
-        return Math.abs(total - 0) < 0.001;
+        return Math.abs(total - 100) < 0.001;
     }
 
     public boolean registerStudent(Student student) {
